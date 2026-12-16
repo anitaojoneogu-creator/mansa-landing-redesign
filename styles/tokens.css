@@ -1,0 +1,160 @@
+/*
+ * Mansa design tokens.
+ * Tier 1: primitives (raw brand values, taken from the live mymansa.ai CSS).
+ * Tier 2: semantic tokens (what components use). Components never use primitives directly.
+ */
+
+/* Layer order. Declared here, the first stylesheet the bundler inlines, because
+   inlined @imports land before any statement in globals.css. Must stay first. */
+@layer reset, tokens, base, components, utilities;
+
+@layer tokens {
+  :root {
+    /* ── Tier 1 · colour primitives ─────────────────────────────── */
+    --cream-50: #fbf8f2;
+    --cream-100: #f6f1e7;
+    --cream-200: #ede6d6;
+    --cream-300: #e2d9c6;
+    --cream-400: #cfc3ac;
+    --clay-500: #8a7a6a;
+    --clay-600: #6b5c4e;
+    --clay-300: #b2a495;
+    --espresso-950: #0e0a07;
+    --espresso-900: #14100c;
+    --espresso-850: #1c130e;
+    --espresso-800: #261e16;
+    --espresso-700: #3a2e23;
+    --espresso-600: #4d3e30;
+    --ink-900: #24170f;
+    --ink-50: #f4eee4;
+    --oxblood-600: #7a2a1d;
+    --oxblood-700: #5a1a0c;
+    --oxblood-800: #4a150a;
+    --gold-300: #f0c57e;
+    --gold-400: #e8b15c;
+    --gold-500: #cda45a;
+
+    /* ── Tier 2 · semantic colour (light fallback first) ────────── */
+    color-scheme: light dark;
+    --color-bg: var(--cream-100);
+    --color-surface: var(--cream-50);
+    --color-sunken: var(--cream-200);
+    --color-line: var(--cream-300);
+    --color-line-strong: var(--cream-400);
+    --color-ink: var(--ink-900);
+    --color-ink-muted: var(--clay-600);
+    --color-accent: var(--oxblood-600);
+    --color-accent-hover: var(--oxblood-700);
+    --color-on-accent: var(--cream-50);
+    --color-brand: var(--oxblood-700);
+    --color-ornament: var(--gold-500);
+    --color-focus: var(--oxblood-600);
+    --color-header: rgb(246 241 231 / 0.82);
+    --color-shadow: rgb(36 23 15 / 0.08);
+    --color-code-string: var(--oxblood-600);
+
+    /* ── Typography ─────────────────────────────────────────────── */
+    --font-sans: var(--font-sora), var(--font-ethiopic), var(--font-arabic), system-ui,
+      -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+
+    /* Fluid scale. Max ≤ 2.5× min, so browser zoom still enlarges text (WCAG 1.4.4). */
+    --text-2xs: 0.6875rem;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+    --text-lg: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    --text-xl: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+    --text-2xl: clamp(1.625rem, 1.3rem + 1.5vw, 2.5rem);
+    --text-3xl: clamp(2rem, 1.4rem + 2.8vw, 3.75rem);
+    --text-display: clamp(2.625rem, 1.5rem + 5vw, 6rem);
+
+    --weight-light: 300;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+
+    --leading-tight: 1.04;
+    --leading-snug: 1.2;
+    --leading-normal: 1.55;
+
+    --tracking-display: -0.035em;
+    --tracking-heading: -0.022em;
+    --tracking-body: -0.005em;
+    --tracking-caps: 0.08em;
+
+    --measure: 62ch;
+    --measure-narrow: 44ch;
+
+    /* ── Spacing (4px base) ─────────────────────────────────────── */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+    --space-24: 6rem;
+    --space-section: clamp(4.5rem, 3rem + 6vw, 9rem);
+
+    /* ── Layout ─────────────────────────────────────────────────── */
+    --page-max: 77.5rem;
+    --gutter: clamp(1.25rem, 0.75rem + 2.4vw, 2.5rem);
+    --header-height: 4rem;
+
+    /* ── Shape: rectilinear, like the carved meander mark ──────── */
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-device: 28px;
+    --rule: 1px;
+
+    /* ── Interaction ────────────────────────────────────────────── */
+    --target-min: 2.75rem;
+    --focus-width: 3px;
+    --focus-offset: 3px;
+
+    /* ── Motion (emilkowalski/skills) ───────────────────────────── */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --duration-press: 160ms;
+    --duration-fast: 200ms;
+    --duration-base: 250ms;
+    --duration-enter: 500ms;
+    --stagger: 60ms;
+    --rise: 0.5rem;
+    --press-scale: 0.97;
+    --ribbon-duration: 90s;
+
+    /* ── Layers ─────────────────────────────────────────────────── */
+    --z-header: 50;
+    --z-skip: 100;
+  }
+
+  /* light-dark() is Baseline 2024. Older browsers keep the light theme above. */
+  @supports (color: light-dark(#000, #fff)) {
+    :root {
+      --color-bg: light-dark(var(--cream-100), var(--espresso-900));
+      --color-surface: light-dark(var(--cream-50), var(--espresso-850));
+      --color-sunken: light-dark(var(--cream-200), var(--espresso-950));
+      --color-line: light-dark(var(--cream-300), var(--espresso-700));
+      --color-line-strong: light-dark(var(--cream-400), var(--espresso-600));
+      --color-ink: light-dark(var(--ink-900), var(--ink-50));
+      --color-ink-muted: light-dark(var(--clay-600), var(--clay-300));
+      --color-accent: light-dark(var(--oxblood-600), var(--gold-400));
+      --color-accent-hover: light-dark(var(--oxblood-700), var(--gold-300));
+      --color-on-accent: light-dark(var(--cream-50), var(--espresso-950));
+      --color-brand: light-dark(var(--oxblood-700), var(--ink-50));
+      --color-ornament: light-dark(var(--gold-500), var(--gold-400));
+      --color-focus: light-dark(var(--oxblood-600), var(--gold-400));
+      --color-header: light-dark(rgb(246 241 231 / 0.82), rgb(20 16 12 / 0.8));
+      --color-shadow: light-dark(rgb(36 23 15 / 0.08), rgb(0 0 0 / 0.4));
+      --color-code-string: light-dark(var(--oxblood-600), var(--gold-300));
+    }
+  }
+}

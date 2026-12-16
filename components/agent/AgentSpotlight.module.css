@@ -1,0 +1,71 @@
+@layer components {
+  .section {
+    padding-block: var(--space-section);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-16);
+    align-items: center;
+  }
+
+  .copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--space-10);
+  }
+
+  .capabilities {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: var(--space-3) var(--space-8);
+    inline-size: 100%;
+    max-inline-size: 34rem;
+  }
+
+  .capability {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-block: var(--space-2);
+    border-block-end: var(--rule) solid var(--color-line);
+  }
+
+  .check {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--color-accent);
+  }
+
+  /* A sunken stage; the phone rises from its bottom edge. */
+  .stage {
+    position: relative;
+    display: grid;
+    place-items: end center;
+    padding: var(--space-12) var(--space-6) 0;
+    background: var(--color-sunken);
+    border: var(--rule) solid var(--color-line);
+    border-radius: var(--radius-md);
+    overflow: clip;
+  }
+
+
+  .device {
+    position: relative;
+    inline-size: min(100%, 18rem);
+  }
+
+  @media (min-width: 60rem) {
+    .grid {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: var(--space-20);
+    }
+
+    .stage {
+      padding-block-start: var(--space-16);
+    }
+  }
+}

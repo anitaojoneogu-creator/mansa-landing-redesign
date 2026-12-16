@@ -1,0 +1,19 @@
+@layer components {
+  .logo {
+    /* Source: /brand/nav-logo-lockup.webp is 1696×449; the mark + wordmark occupy the top 350px. */
+    --_ratio: calc(1696 / 350);
+    --_height: 1.5rem;
+
+    display: block;
+    block-size: var(--_height);
+    inline-size: calc(var(--_height) * var(--_ratio));
+    background-color: var(--color-brand);
+    mask: url("/brand/nav-logo-lockup.webp") top left / 100% auto no-repeat;
+  }
+
+  @media (forced-colors: active) {
+    .logo {
+      background-color: CanvasText;
+    }
+  }
+}

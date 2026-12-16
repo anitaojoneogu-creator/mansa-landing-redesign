@@ -1,0 +1,98 @@
+@layer components {
+  .section {
+    padding-block: var(--space-section);
+    background: var(--color-surface);
+    border-block: var(--rule) solid var(--color-line);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-16);
+  }
+
+  .intro {
+    display: grid;
+    align-content: start;
+    gap: var(--space-12);
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8) var(--space-12);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-1);
+  }
+
+  .statValue {
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-light);
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-accent);
+  }
+
+  .statLabel {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .principles {
+    display: grid;
+    border-block-start: var(--rule) solid var(--color-line);
+  }
+
+  .principle {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    column-gap: var(--space-4);
+    row-gap: var(--space-2);
+    padding-block: var(--space-6);
+    border-block-end: var(--rule) solid var(--color-line);
+  }
+
+  .index {
+    grid-row: span 2;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink-muted);
+    padding-block-start: 0.2em;
+  }
+
+  .principleTitle {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-medium);
+  }
+
+  .principleBody {
+    max-inline-size: 46ch;
+    color: var(--color-ink-muted);
+  }
+
+  @media (min-width: 60rem) {
+    .grid {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      column-gap: var(--space-20);
+    }
+
+    .intro {
+      position: sticky;
+      inset-block-start: calc(var(--header-height) + var(--space-12));
+      align-self: start;
+    }
+
+    .principles {
+      margin-block-start: var(--space-10);
+    }
+
+    .principle {
+      padding-block: var(--space-8);
+    }
+  }
+}

@@ -1,0 +1,74 @@
+@layer components {
+  .section {
+    padding-block: var(--space-section);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: var(--rule);
+    margin-block-start: clamp(var(--space-10), 2rem + 2vw, var(--space-16));
+    border-block: var(--rule) solid var(--color-line);
+    /* Cell outlines overlap in the 1px gaps to draw the rules; clipping removes the outer edge.
+       Unlike a coloured background, empty trailing tracks stay blank. */
+    clip-path: inset(0);
+  }
+
+  .language {
+    outline: var(--rule) solid var(--color-line);
+    display: grid;
+    align-content: space-between;
+    gap: var(--space-6);
+    min-block-size: 8.5rem;
+    padding: var(--space-5) var(--space-5) var(--space-4);
+    background: var(--color-bg);
+  }
+
+  .endonym {
+    font-size: var(--text-xl);
+    line-height: 1.25;
+    letter-spacing: var(--tracking-heading);
+  }
+
+  /* Non-Latin scripts read a touch larger at the same size. */
+  .endonym:is(:lang(am), :lang(ti)) {
+    letter-spacing: 0;
+  }
+
+  .endonym:lang(ar) {
+    letter-spacing: 0;
+    justify-self: start;
+  }
+
+  .english {
+    font-size: var(--text-xs);
+    letter-spacing: 0.02em;
+    color: var(--color-ink-muted);
+  }
+
+  .more {
+    background: var(--color-sunken);
+  }
+
+  .more .endonym {
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Phones: two compact columns instead of one long list. */
+  @media (max-width: 30rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .language {
+      min-block-size: 6.5rem;
+      padding: var(--space-4) var(--space-3) var(--space-3);
+      gap: var(--space-4);
+    }
+
+    .endonym {
+      font-size: var(--text-lg);
+    }
+  }
+}

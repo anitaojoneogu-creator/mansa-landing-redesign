@@ -1,0 +1,137 @@
+@layer components {
+  .section {
+    padding-block: var(--space-section);
+  }
+
+  /* A ruled index: 1px gaps over the line colour draw the grid. */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--rule);
+    margin-block-start: clamp(var(--space-10), 2rem + 2vw, var(--space-16));
+    background: var(--color-line);
+    border-block: var(--rule) solid var(--color-line);
+  }
+
+  .item {
+    background: var(--color-bg);
+  }
+
+  .cell {
+    position: relative;
+    block-size: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "icon name arrow"
+      "icon summary arrow";
+    column-gap: var(--space-4);
+    row-gap: var(--space-1);
+    align-content: start;
+    padding: var(--space-6) var(--space-1);
+    background: var(--color-bg);
+    transition: background-color var(--duration-fast) ease;
+  }
+
+  .icon {
+    grid-area: icon;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    color: var(--color-accent);
+  }
+
+  .name {
+    grid-area: name;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .link {
+    text-decoration: none;
+  }
+
+  /* Whole cell is clickable; the link text stays the accessible name. */
+  .link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .link:focus-visible {
+    outline: none;
+  }
+
+  .cell:has(.link:focus-visible) {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: calc(-1 * var(--focus-width));
+    z-index: 1;
+  }
+
+  .summary {
+    grid-area: summary;
+    max-inline-size: 42ch;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .arrow {
+    grid-area: arrow;
+    align-self: center;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    color: var(--color-ink-muted);
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) ease;
+  }
+
+  /* Phones: compact rows. Tablet and up: an editorial grid of tiles (2, then 3 columns). */
+  @media (min-width: 40rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cell {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "icon arrow"
+        "name name"
+        "summary summary";
+      row-gap: var(--space-3);
+      min-block-size: 15rem;
+      padding: var(--space-8) var(--space-6);
+    }
+
+    .icon {
+      margin-block-end: auto;
+    }
+
+    .name {
+      align-self: end;
+      margin-block-start: var(--space-10);
+      font-size: var(--text-xl);
+    }
+
+    .arrow {
+      align-self: start;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cell:hover {
+      background: var(--color-surface);
+    }
+
+    .cell:hover .arrow {
+      color: var(--color-accent);
+      transform: translateX(3px);
+    }
+  }
+}

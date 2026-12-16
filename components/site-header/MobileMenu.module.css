@@ -1,0 +1,122 @@
+@layer components {
+  .trigger {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--target-min);
+    block-size: var(--target-min);
+    border-radius: var(--radius-sm);
+    color: var(--color-ink);
+    transition: transform var(--duration-press) var(--ease-out);
+  }
+
+  .trigger:active {
+    transform: scale(var(--press-scale));
+  }
+
+  @media (min-width: 60rem) {
+    .trigger {
+      display: none;
+    }
+  }
+
+  .dialog {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    block-size: auto;
+    max-block-size: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    overflow: visible;
+
+    opacity: 0;
+    translate: 0 calc(-1 * var(--space-2));
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      translate var(--duration-fast) var(--ease-out),
+      overlay var(--duration-fast) allow-discrete,
+      display var(--duration-fast) allow-discrete;
+  }
+
+  .dialog[open] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .dialog[open] {
+      opacity: 0;
+      translate: 0 calc(-1 * var(--space-2));
+    }
+  }
+
+  .dialog::backdrop {
+    background: rgb(14 10 7 / 0);
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      overlay var(--duration-fast) allow-discrete,
+      display var(--duration-fast) allow-discrete;
+  }
+
+  .dialog[open]::backdrop {
+    background: rgb(14 10 7 / 0.4);
+  }
+
+  @starting-style {
+    .dialog[open]::backdrop {
+      background: rgb(14 10 7 / 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dialog,
+    .dialog[open] {
+      translate: 0 0;
+    }
+  }
+
+  .sheet {
+    padding: calc(env(safe-area-inset-top) + var(--space-2)) var(--gutter) var(--space-8);
+    background: var(--color-bg);
+    border-block-end: var(--rule) solid var(--color-line);
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    block-size: var(--header-height);
+    margin-inline-end: calc(-1 * var(--space-2));
+  }
+
+  .title {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .list {
+    display: grid;
+  }
+
+  .list li + li {
+    border-block-start: var(--rule) solid var(--color-line);
+  }
+
+  .cta {
+    inline-size: 100%;
+    margin-block-start: var(--space-6);
+  }
+
+  .link {
+    display: flex;
+    align-items: center;
+    min-block-size: 3.5rem;
+    font-size: var(--text-xl);
+    letter-spacing: var(--tracking-heading);
+    text-decoration: none;
+  }
+}

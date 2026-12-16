@@ -1,0 +1,79 @@
+@layer components {
+  .section {
+    padding-block: var(--space-section);
+    overflow: clip;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
+    justify-items: start;
+  }
+
+  .title {
+    max-inline-size: 16ch;
+    font-size: var(--text-display);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .note {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .mark {
+    inline-size: min(60%, 14rem);
+    color: var(--color-accent);
+    justify-self: start;
+  }
+
+  /* The mark is "carved" as it scrolls into view; reduced motion shows it complete. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .mark path {
+        stroke-dasharray: 1;
+        animation: carve linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+    }
+  }
+
+  @keyframes carve {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .grid {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    }
+
+    .mark {
+      inline-size: 100%;
+      max-inline-size: 15rem;
+      justify-self: end;
+    }
+  }
+}

@@ -8,7 +8,7 @@
     block-size: var(--_height);
     inline-size: calc(var(--_height) * var(--_ratio));
     background-color: var(--color-brand);
-    mask: url("/brand/nav-logo-lockup.webp") top left / 100% auto no-repeat;
+    mask: url("../../public/brand/nav-logo-lockup.webp") top left / 100% auto no-repeat;
   }
 
   @media (forced-colors: active) {

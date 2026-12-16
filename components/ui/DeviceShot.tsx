@@ -31,7 +31,8 @@ export function DeviceShot({
         style={{ "--_ratio": `${width} / ${Math.round(height * (crop ?? 1))}` } as React.CSSProperties}
       >
         <Image
-          src={src}
+          /* next/image does not add basePath to string sources. */
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${src}`}
           width={width}
           height={height}
           alt={alt}

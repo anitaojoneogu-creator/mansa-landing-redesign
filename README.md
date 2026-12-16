@@ -14,6 +14,10 @@ npm run check      # screenshots, axe, CLS and keyboard checks (needs `npm start
 
 `npm run check` writes to `./.shots` by default. Set `SHOTS_DIR` to write elsewhere and `BASE_URL` to test another server.
 
+## Deployment
+
+Every push to `main` builds the site and publishes it to GitHub Pages at https://anitaojoneogu-creator.github.io/mansa-landing-redesign/ (see `.github/workflows/pages.yml`). Pages serves it from a subfolder, so the workflow sets `SITE_FOLDER` to the repo name. Leave `SITE_FOLDER` unset when hosting at the root of a domain.
+
 ## Where things live
 
 | Path | What |
